@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' blob: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf8f7">
+<title>অ্যাডমিন — পড়ার সময়</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+@font-face{font-family:'Anek Bangla';src:url(anek-bangla-bengali.woff2) format('woff2');font-weight:100 800;font-display:swap;unicode-range:U+964-965,U+980-9FE,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Anek Bangla';src:url(anek-bangla-latin.woff2) format('woff2');font-weight:100 800;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-308,U+2009,U+200B,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2212,U+2215}
+:root{--a:#D97757;--a2:#C4654A;--ink:#231F1E;--mute:#80736F;--line:#EFE9E6;--key:#F6F4F3;--soft:#FBEAE4;--bg:#FAF8F7;--card:#fff;--bad:#B8402F;--ease:cubic-bezier(.22,1,.36,1);--font:'Anek Bangla','Noto Sans Bengali',sans-serif;color-scheme:light;accent-color:#D97757}
+:root[data-theme=dark]{--ink:#F3EEEC;--mute:#A89B96;--line:#332D2A;--key:#2A2522;--soft:#3A261F;--bg:#141110;--card:#1E1A18;--bad:#F08A7E;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;touch-action:pan-x pan-y}
+input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;caret-color:var(--a)}
+::selection{background:rgba(217,119,87,.3)}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{font:15px/1.5 var(--font);color:var(--ink)}
+img{display:block;pointer-events:none}
+button,a,input{font:inherit;color:inherit}
+button,a{border:0;background:none;text-decoration:none;cursor:pointer}
+input{width:100%;min-height:48px;padding:10px 14px;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input:focus,input:focus-visible{outline:none;border-color:var(--a);box-shadow:0 0 0 3px rgba(217,119,87,.2)}
+input[aria-invalid=true]{border-color:var(--bad)}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px var(--card) inset;-webkit-text-fill-color:var(--ink)}
+svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:24px;font-weight:600;line-height:1.3}
+h2{font-size:17px;font-weight:600;line-height:1.35}
+.muted{font-size:13.5px;color:var(--mute)}
+.muted b{color:var(--ink);font-weight:600;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 1px 3px rgba(35,31,30,.05)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 16px;border-radius:13px;background:var(--key);font-weight:600;text-align:center;transition:transform .15s,opacity .2s,background-color .2s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--a);color:#fff}
+.btn.primary:active{background:var(--a2)}
+.btn.soft{background:var(--soft);color:var(--a)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.iconbtn{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--key);transition:transform .15s}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn:disabled{opacity:.3;cursor:default;transform:none}
+.iconbtn.rm{background:var(--soft);color:var(--a)}
+
+#gate{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:none;display:flex;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+#gate>.card{width:100%;max-width:420px;margin:auto;padding:28px 20px;text-align:center}
+.mark{width:68px;height:68px;margin:0 auto 14px;border-radius:19px;box-shadow:0 10px 28px rgba(217,119,87,.38)}
+.repo{display:inline-block;margin-top:10px;padding:3px 12px;border-radius:99px;background:var(--key);font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+#gate label{display:block;margin:16px 0 6px;text-align:left;font-size:13px;font-weight:600;color:var(--mute)}
+.token{position:relative}
+.token input{padding-right:52px}
+.token button{position:absolute;top:4px;right:4px;background:none;color:var(--mute)}
+.alert{margin-top:12px;padding:10px 12px;border:1px solid var(--a);border-radius:12px;background:var(--soft);font-size:14px;text-align:left}
+#enter{margin-top:16px}
+.hint{margin-top:12px;font-size:12.5px;color:var(--mute)}
+details{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);text-align:left}
+summary{min-height:32px;font-weight:600;cursor:pointer}
+details .btn{margin-top:8px}
+ol{margin-top:12px;padding-left:20px;font-size:14px}
+li+li{margin-top:8px}
+
+#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line)}
+.top img{width:38px;height:38px;border-radius:11px}
+.who{flex:1;min-width:0;line-height:1.3}
+.who b,.who span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who b{font-size:17px;font-weight:600}
+.who span{font-size:12px;color:var(--mute)}
+#see{display:flex;align-items:center;height:40px;padding:0 12px;border-radius:12px;background:var(--soft);color:var(--a);font-weight:600;white-space:nowrap}
+main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:none;display:flex;flex-direction:column;gap:12px;padding:14px}
+main>*{flex:none}
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.stat{padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stat span{display:block;font-size:12px;color:var(--mute)}
+.stat b{display:block;font-size:15px;font-weight:600;line-height:1.4}
+.stat.warn{border-color:var(--bad)}
+.stat.warn b{color:var(--bad)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{padding:1px 10px;border-radius:99px;background:var(--soft);color:var(--a);font-size:13px;font-weight:600}
+.ad{position:relative;width:100%;aspect-ratio:32/5;margin:10px 0 8px;border-radius:12px;overflow:hidden;background:var(--key);isolation:isolate}
+.ad>img,.ad-slide img{width:100%;height:100%;object-fit:cover}
+.ad-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute)}
+.ad-slide{position:absolute;inset:0;display:block}
+.ad-slide:focus-visible{outline-offset:-3px}
+.ad-slide.move{transition:transform .5s var(--ease)}
+.ad-tag{position:absolute;right:6px;bottom:5px;z-index:2;padding:3px 6px 2px;border-radius:6px;background:rgba(0,0,0,.56);color:#fff;font-size:10px;font-weight:600;line-height:1;letter-spacing:.06em;pointer-events:none}
+.item{margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:16px;animation:rise .35s var(--ease)}
+.item .ad{margin:0 0 8px}
+.link{display:flex;gap:6px}
+.link input{flex:1;min-width:0;min-height:44px;font-size:15px}
+.link .iconbtn{width:44px;height:44px}
+.err{margin-top:4px;font-size:12.5px;color:var(--bad)}
+.tools{display:flex;align-items:center;gap:6px;margin-top:8px}
+.tools span{flex:1;min-width:0;font-size:13px;color:var(--mute)}
+.empty-list{margin-top:12px;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;font-size:14px;color:var(--mute)}
+#add{margin-top:12px}
+#email{margin-top:10px}
+.bar{padding:8px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+#state{margin-bottom:6px;text-align:center}
+.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.6);animation:fade .2s}
+.overlay>.card{width:100%;max-width:320px;padding:22px;text-align:center;animation:pop .3s var(--ease)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.spin{width:36px;height:36px;margin:0 auto 12px;border:3px solid var(--soft);border-top-color:var(--a);border-radius:50%;animation:spin .8s linear infinite}
+.progress{height:6px;margin-top:14px;border-radius:6px;background:var(--key);overflow:hidden}
+.progress i{display:block;width:0;height:100%;background:var(--a);transition:width .35s var(--ease)}
+#toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));z-index:30;width:max-content;max-width:92%;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--card);font-size:14px;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.25);animation:rise .3s var(--ease)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;scale:.94}}
+@keyframes rise{from{opacity:0;translate:0 10px}}
+@media (max-width:360px){.top{gap:8px;padding-left:10px;padding-right:10px}.who b{font-size:15px}#see{padding:0 9px;font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="gate">
+<div class="card">
+<img class="mark" src="icon-192.png" alt="">
+<h1>অ্যাডমিন প্যানেল</h1>
+<p class="muted">পড়ার সময় · Study Time</p>
+<span class="repo" id="repoChip" hidden></span>
+<div id="repoField" hidden><label for="repo">রিপোজিটরি</label><input id="repo" type="text" placeholder="username/study-time" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+<label for="tok">GitHub টোকেন</label>
+<div class="token">
+<input id="tok" placeholder="github_pat_…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+<button type="button" class="iconbtn" id="eye" aria-label="টোকেন দেখুন বা লুকান" aria-pressed="false"></button>
+</div>
+<div class="alert" id="gateErr" role="alert" hidden></div>
+<button type="button" class="btn primary wide" id="enter">ঢুকুন</button>
+<p class="hint">টোকেন কোথাও সেভ হয় না। পাতা বন্ধ বা রিলোড করলে আবার দিতে হবে।</p>
+<details>
+<summary>টোকেন কীভাবে বানাব?</summary>
+<a class="btn soft wide" id="tokenLink" target="_blank" rel="noopener noreferrer">টোকেন বানানোর পাতা খুলুন</a>
+<ol>
+<li>নাম, মেয়াদ (৩৬০ দিন) ও অনুমতি (Contents: Read and write) আগে থেকেই বসানো থাকবে।</li>
+<li><b>Repository access</b>-এ <b>Only select repositories</b> বেছে <b id="repoName">study-time</b> সিলেক্ট করুন।</li>
+<li>নিচে <b>Generate token</b> চাপুন, টোকেনটা কপি করে এখানে বসান। টোকেন কাউকে দেবেন না।</li>
+</ol>
+</details>
+</div>
+</div>
+
+<div id="app" hidden>
+<header class="top">
+<img src="icon-192.png" alt="">
+<div class="who"><b>অ্যাডমিন প্যানেল</b><span id="where"></span></div>
+<a id="see" target="_blank" rel="noopener noreferrer">অ্যাপ দেখুন</a>
+<button type="button" class="iconbtn" id="logout" aria-label="লগ আউট"></button>
+</header>
+<main>
+<div class="stats">
+<div class="stat"><span>চালু অ্যাড</span><b id="stCount">০</b></div>
+<div class="stat"><span>শেষ আপডেট</span><b id="stUpdated">—</b></div>
+<div class="stat" id="stTokenBox" hidden><span>টোকেনের মেয়াদ</span><b id="stToken"></b></div>
+</div>
+<section class="card">
+<h2>লাইভ প্রিভিউ</h2>
+<div class="ad" id="preview"><div class="ad-empty">কোনো অ্যাড নেই</div><span class="ad-tag">AD</span></div>
+<p class="muted">অ্যাপে ঠিক এভাবেই দেখাবে। অ্যাডে চাপলে সেই অ্যাডের লিংক খুলবে।</p>
+</section>
+<section class="card">
+<div class="head"><h2>ব্যানার অ্যাড</h2><span class="pill" id="count"></span></div>
+<p class="muted">ডিজাইন সাইজ <b>1280 × 200 px</b>। একাধিক হলে ৪ সেকেন্ড পর পর বদলাবে। শুধু শিক্ষামূলক অ্যাড দিন।</p>
+<div id="list"></div>
+<button type="button" class="btn soft wide" id="add">ব্যানার যোগ করুন</button>
+</section>
+<section class="card">
+<h2>যোগাযোগের ইমেইল</h2>
+<p class="muted">অ্যাপের সেটিংসে অ্যাড নিয়ে অভিযোগ জানানোর ঠিকানা।</p>
+<input id="email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="যোগাযোগের ইমেইল">
+<p class="err" id="emailErr" hidden>ইমেইলটা ঠিক নেই</p>
+</section>
+</main>
+<footer class="bar">
+<p class="muted" id="state"></p>
+<button type="button" class="btn primary wide" id="save" disabled>সেভ করুন</button>
+</footer>
+</div>
+
+<div class="overlay" id="busy" hidden><div class="card"><div class="spin"></div><h2>সেভ হচ্ছে</h2><p class="muted" id="busyText"></p><div class="progress"><i id="prog"></i></div></div></div>
+<div class="overlay" id="askBox" hidden><div class="card" role="alertdialog" aria-modal="true" aria-labelledby="askText"><h2 id="askText"></h2><div class="pair"><button type="button" class="btn" id="askNo">না</button><button type="button" class="btn primary" id="askYes">হ্যাঁ</button></div></div></div>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="fileAdd" accept="image/*" multiple hidden>
+<input type="file" id="fileSwap" accept="image/*" hidden>
+
+<script>
+'use strict';
+/* অন্য সাইটের ফ্রেমের ভেতরে খুললে কিছুই দেখায় না */
+if (window.top !== window.self) { document.documentElement.textContent = ''; throw new Error('framed'); }
+const $ = id => document.getElementById(id);
+const MAX = 25, MAIL = 'salmanfarsi1720007@gmail.com', IDLE_MS = 15 * 60 * 1000;
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const safeSrc = p => typeof p === 'string' && /^ads\/[\w-]+\.(webp|jpe?g|png)$/i.test(p);
+const mailOk = v => typeof v === 'string' && v.length <= 120 && /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(v);
+
+/* টোকেন শুধু এই ভ্যারিয়েবলে থাকে। কোথাও সেভ হয় না। */
+let token = '';
+let R = null, branch = 'main', banners = [], savedState = '', loadedStamp = 0, saving = false, leaving = false;
+let expiry = '', liveNote = '', lastAct = Date.now(), swapTarget = null;
+
+try {
+  if (JSON.parse(localStorage.getItem('study-time-prefs'))?.theme === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+    document.querySelector('meta[name=theme-color]').content = '#141110';
+  }
+} catch {}
+
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in props || {}) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value') e.value = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  if (tag === 'button' && !e.getAttribute('type')) e.type = 'button';
+  for (const c of kids.flat()) if (c != null && c !== false && c !== '') e.append(c);
+  return e;
+}
+const ICONS = {
+  up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  image: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 16l5-4.5 4 3.5 3-2.5 6 4.5"/><circle cx="15.5" cy="9.5" r="1.3"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',
+  open: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+};
+function icon(name) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = ICONS[name];
+  return s;
+}
+
+/* ---------- কোন রিপো ---------- */
+function detectRepo() {
+  const host = location.hostname.toLowerCase();
+  if (!host.endsWith('.github.io')) return null;
+  const owner = host.slice(0, -'.github.io'.length);
+  const seg = location.pathname.split('/').filter(Boolean);
+  if (seg.length && /\.html?$/i.test(seg[seg.length - 1])) seg.pop();
+  return { owner, repo: seg[0] || host };
+}
+const found = detectRepo();
+const rp = () => '/repos/' + encodeURIComponent(R.owner) + '/' + encodeURIComponent(R.repo);
+const rawUrl = p => `https://raw.githubusercontent.com/${R.owner}/${R.repo}/${branch}/${p}`;
+
+/* ---------- GitHub ---------- */
+const pause = ms => new Promise(r => setTimeout(r, ms));
+async function api(method, path, body, raw) {
+  const headers = { Authorization: 'Bearer ' + token, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' };
+  if (body) headers['Content-Type'] = 'application/json';
+  for (let attempt = 1; ; attempt++) {
+    let res;
+    try {
+      res = await fetch('https://api.github.com' + path, { method, headers, cache: 'no-store', referrerPolicy: 'no-referrer', body: body ? JSON.stringify(body) : undefined });
+    } catch {
+      if (attempt > 3) throw Object.assign(new Error('net'), { net: true });
+      await pause(attempt * 1500);
+      continue;
+    }
+    expiry = res.headers.get('github-authentication-token-expiration') || expiry;
+    if (res.ok) return res.status === 204 ? null : raw ? res.text() : res.json();
+    const text = await res.text().catch(() => '');
+    const after = +res.headers.get('retry-after') || 0;
+    if (res.status === 429 || (res.status === 403 && (after || /rate limit/i.test(text)))) {
+      if (attempt > 3 || after > 120) throw new Error('GitHub-এর সীমা পূর্ণ। কিছুক্ষণ পর আবার চেষ্টা করুন।');
+      await pause((after || 60) * 1000);
+      continue;
+    }
+    if (res.status >= 500 && attempt <= 3) { await pause(attempt * 2500); continue; }
+    let message = res.statusText;
+    try { message = JSON.parse(text).message || message; } catch {}
+    throw Object.assign(new Error(message), { status: res.status });
+  }
+}
+function friendly(e) {
+  if (e.net) return 'ইন্টারনেট সংযোগে সমস্যা। আবার চেষ্টা করুন।';
+  if (e.status === 401) return 'টোকেন ভুল বা মেয়াদ শেষ।';
+  if (e.status === 403) return 'এই টোকেনে লেখার অনুমতি নেই। টোকেনে এই রিপো সিলেক্ট করে Contents: Read and write দিন।';
+  if (e.status === 404) return 'রিপো পাওয়া যায়নি, অথবা টোকেনে এই রিপো সিলেক্ট করা নেই।';
+  return e.status ? 'হলো না: ' + e.message : e.message;
+}
+async function readConfig(ref) {
+  try { return JSON.parse(await api('GET', rp() + '/contents/ads.json?ref=' + encodeURIComponent(ref), null, true)) || {}; }
+  catch (e) { if (e.status === 404 || e instanceof SyntaxError) return {}; throw e; }
+}
+/* লেখার অনুমতি প্রমাণ না হলে কিছুই খোলে না */
+async function connect() {
+  const info = await api('GET', rp());
+  branch = info.default_branch || 'main';
+  try { await api('POST', rp() + '/git/blobs', { content: 'ok', encoding: 'utf-8' }); }
+  catch (e) {
+    if (e.status === 409) throw new Error('রিপোটা এখনো খালি। আগে সাইটের ফাইলগুলো আপলোড করুন।');
+    if (e.status === 404) e.status = 403;
+    throw e;
+  }
+  const d = await readConfig(branch);
+  banners = (Array.isArray(d.banners) ? d.banners : []).filter(b => b && safeSrc(b.src)).slice(0, MAX)
+    .map(b => ({ src: b.src, link: typeof b.link === 'string' ? b.link : '' }));
+  $('email').value = mailOk(d.email) ? d.email : MAIL;
+  loadedStamp = d.updated || 0;
+  savedState = snapshot();
+}
+
+/* ---------- পর্দা ---------- */
+let toastTimer = 0;
+function toast(message, ms = 5000) {
+  const t = $('toast');
+  t.hidden = true; void t.offsetWidth;
+  t.textContent = message; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms);
+}
+function ask(question) {
+  return new Promise(resolve => {
+    $('askText').textContent = question;
+    $('askBox').hidden = false; $('app').inert = true;
+    const done = answer => { $('askBox').hidden = true; $('app').inert = false; resolve(answer); };
+    $('askYes').onclick = () => done(true);
+    $('askNo').onclick = () => done(false);
+  });
+}
+const snapshot = () => JSON.stringify([banners.map(b => [b.src || b.id, b.link.trim()]), $('email').value.trim()]);
+const dirty = () => !!token && snapshot() !== savedState;
+function update() {
+  const d = dirty();
+  $('save').disabled = !d || saving;
+  $('state').textContent = d ? 'বদল এখনো সেভ হয়নি' : liveNote || 'সব সেভ করা আছে';
+}
+const fmt = (t, o) => new Intl.DateTimeFormat('bn-BD', o).format(t);
+function showStats() {
+  $('stCount').textContent = bn(banners.filter(b => b.src).length) + 'টি';
+  $('stUpdated').textContent = loadedStamp > 1e12 ? fmt(loadedStamp, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—';
+  const t = Date.parse(expiry.replace(' UTC', 'Z').replace(/ ([+-]\d\d)(\d\d)$/, '$1:$2').replace(' ', 'T'));
+  if (Number.isNaN(t)) return;
+  $('stToken').textContent = fmt(t, { day: 'numeric', month: 'short', year: 'numeric' });
+  $('stTokenBox').classList.toggle('warn', t - Date.now() < 14 * 864e5);
+  $('stTokenBox').hidden = false;
+}
+function cleanLink(v) {
+  v = v.trim();
+  if (!v) return '';
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) v = 'https://' + v;
+  try {
+    const u = new URL(v);
+    return /^https?:$/.test(u.protocol) && !u.username && !u.password && u.hostname.includes('.') && !/\s/.test(v) ? u.href : null;
+  } catch { return null; }
+}
+function move(i, step) {
+  const [x] = banners.splice(i, 1);
+  banners.splice(i + step, 0, x);
+  render();
+}
+function itemCard(b, i) {
+  const err = h('p', { class: 'err', hidden: true }, 'লিংকটা ঠিক নেই। যেমন: https://example.com');
+  const input = h('input', {
+    type: 'url', inputmode: 'url', value: b.link, placeholder: 'https://… অ্যাডে চাপলে যেখানে যাবে',
+    autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', 'aria-label': `${bn(i + 1)} নম্বর অ্যাডের লিংক`,
+    oninput: () => { b.link = input.value; err.hidden = true; input.removeAttribute('aria-invalid'); update(); },
+    onchange: preview
+  });
+  const test = h('button', {
+    class: 'iconbtn', 'aria-label': 'লিংক পরীক্ষা করুন',
+    onclick: () => {
+      const url = cleanLink(input.value);
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+      else if (url === '') toast('আগে একটা লিংক দিন');
+      else { err.hidden = false; input.setAttribute('aria-invalid', 'true'); }
+    }
+  }, icon('open'));
+  const tool = (name, label, onclick, disabled, cls) => h('button', { class: 'iconbtn' + (cls || ''), 'aria-label': label, title: label, disabled, onclick }, icon(name));
+  return h('div', { class: 'item' },
+    h('div', { class: 'ad' }, h('img', { src: b.url || rawUrl(b.src), alt: '' }), h('span', { class: 'ad-tag' }, 'AD')),
+    h('div', { class: 'link' }, input, test),
+    err,
+    h('div', { class: 'tools' },
+      h('span', null, bn(i + 1) + ' নম্বর' + (b.src ? '' : ' · নতুন')),
+      tool('up', 'উপরে নিন', () => move(i, -1), i === 0),
+      tool('down', 'নিচে নিন', () => move(i, 1), i === banners.length - 1),
+      tool('image', 'ছবি বদলান', () => { swapTarget = b; $('fileSwap').click(); }),
+      tool('trash', 'সরান', async () => {
+        if (!await ask('এই অ্যাডটা সরাবেন?')) return;
+        banners.splice(banners.indexOf(b), 1);
+        render();
+      }, false, ' rm')));
+}
+function render() {
+  $('count').textContent = bn(banners.length) + '/' + bn(MAX);
+  const list = $('list');
+  list.textContent = '';
+  if (!banners.length) list.append(h('p', { class: 'empty-list' }, 'কোনো অ্যাড নেই। অ্যাপে “শিক্ষামূলক অ্যাডের জায়গা” লেখা দেখাবে।'));
+  banners.forEach((b, i) => list.append(itemCard(b, i)));
+  $('add').disabled = banners.length >= MAX;
+  update();
+  preview();
+}
+
+/* ---------- লাইভ প্রিভিউ (অ্যাপের মতোই) ---------- */
+let pvTimer = 0, pvSig = '';
+function preview() {
+  const items = banners.map(b => ({ url: b.url || rawUrl(b.src), link: cleanLink(b.link) || '' }));
+  const sig = JSON.stringify(items);
+  if (sig === pvSig) return;
+  pvSig = sig;
+  clearInterval(pvTimer);
+  const box = $('preview'), tag = box.querySelector('.ad-tag');
+  box.querySelectorAll('.ad-slide').forEach(e => e.remove());
+  box.querySelector('.ad-empty').hidden = items.length > 0;
+  if (!items.length) return;
+  const slide = it => h(it.link ? 'a' : 'div', { class: 'ad-slide', href: it.link || null, target: it.link ? '_blank' : null, rel: it.link ? 'noopener noreferrer' : null }, h('img', { src: it.url, alt: '' }));
+  let current = slide(items[0]), n = 0;
+  box.insertBefore(current, tag);
+  if (items.length < 2) return;
+  pvTimer = setInterval(() => {
+    if (document.hidden) return;
+    n = (n + 1) % items.length;
+    const next = slide(items[n]), old = current;
+    current = next;
+    next.style.transform = 'translateX(100%)';
+    box.insertBefore(next, tag);
+    void next.offsetWidth;
+    next.classList.add('move'); old.classList.add('move');
+    next.style.transform = 'translateX(0)';
+    old.style.transform = 'translateX(-100%)';
+    setTimeout(() => { old.remove(); next.classList.remove('move'); }, 520);
+  }, 4000);
+}
+
+/* ---------- ছবি 1280 × 200 মাপে আনা ---------- */
+async function prepare(file) {
+  const bmp = await createImageBitmap(file);
+  const W = 1280, H = 200, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const k = Math.max(W / bmp.width, H / bmp.height);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(bmp, (W - bmp.width * k) / 2, (H - bmp.height * k) / 2, bmp.width * k, bmp.height * k);
+  const cut = Math.abs((bmp.width / bmp.height) / (W / H) - 1) > 0.02;
+  bmp.close();
+  const to = type => new Promise(r => c.toBlob(r, type, 0.9));
+  let blob = await to('image/webp');
+  if (!blob || blob.type !== 'image/webp') {
+    g.globalCompositeOperation = 'destination-over';
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    blob = await to('image/jpeg');
+  }
+  const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  return { id, blob, cut, url: URL.createObjectURL(blob) };
+}
+const b64 = blob => new Promise((resolve, reject) => {
+  const f = new FileReader();
+  f.onload = () => resolve(f.result.slice(f.result.indexOf(',') + 1));
+  f.onerror = () => reject(new Error('ছবিটা পড়া গেল না'));
+  f.readAsDataURL(blob);
+});
+const cutNote = 'সাইজ 1280 × 200 ছিল না, তাই কিছু অংশ কেটে গেছে। প্রিভিউ দেখে নিন।';
+$('add').addEventListener('click', () => $('fileAdd').click());
+$('fileAdd').addEventListener('change', async ev => {
+  const files = [...ev.target.files];
+  ev.target.value = '';
+  const room = MAX - banners.length, failed = [];
+  let cut = false;
+  for (const f of files.slice(0, room)) {
+    try { const it = await prepare(f); banners.push({ ...it, src: '', link: '' }); cut = cut || it.cut; }
+    catch { failed.push(f.name); }
+  }
+  render();
+  if (failed.length) toast('এই ছবি খোলা গেল না: ' + failed.join(', '));
+  else if (files.length > room) toast('সর্বোচ্চ ২৫টা অ্যাড রাখা যায়। বাকিগুলো নেওয়া হয়নি।');
+  else if (cut) toast(cutNote);
+});
+$('fileSwap').addEventListener('change', async ev => {
+  const f = ev.target.files[0], b = swapTarget;
+  ev.target.value = '';
+  if (!f || !banners.includes(b)) return;
+  try {
+    const it = await prepare(f);
+    Object.assign(b, it, { src: '' });
+    render();
+    if (it.cut) toast(cutNote);
+  } catch { toast('এই ছবি খোলা গেল না: ' + f.name); }
+});
+$('email').addEventListener('input', () => { $('emailErr').hidden = true; $('email').removeAttribute('aria-invalid'); update(); });
+
+/* ---------- সেভ: সব বদল একটা কমিটে যায় ---------- */
+const progress = (part, text) => { $('prog').style.width = Math.round(part * 100) + '%'; $('busyText').textContent = text; };
+async function save() {
+  const links = banners.map(b => cleanLink(b.link));
+  const bad = links.indexOf(null);
+  if (bad >= 0) {
+    const item = $('list').children[bad];
+    item.querySelector('.err').hidden = false;
+    item.querySelector('input').setAttribute('aria-invalid', 'true');
+    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return toast(bn(bad + 1) + ' নম্বর অ্যাডের লিংকটা ঠিক নেই');
+  }
+  const email = $('email').value.trim();
+  if (!mailOk(email)) {
+    $('emailErr').hidden = false;
+    $('email').setAttribute('aria-invalid', 'true');
+    $('email').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return toast('ইমেইলটা ঠিক নেই');
+  }
+  saving = true; update();
+  $('busy').hidden = false; $('app').inert = true;
+  progress(0, 'প্রস্তুত হচ্ছে…');
+  let screenLock = null;
+  try { screenLock = await navigator.wakeLock.request('screen'); } catch {}
+  try {
+    const name = b => b.src || `ads/b-${b.id}.${b.blob.type === 'image/webp' ? 'webp' : 'jpg'}`;
+    const fresh = banners.filter(b => !b.src).map(b => ({ b, path: name(b) }));
+    for (let i = 0; i < fresh.length; i++) {
+      progress(i / (fresh.length + 1), `ছবি ${bn(i + 1)}/${bn(fresh.length)} আপলোড হচ্ছে…`);
+      fresh[i].sha = (await api('POST', rp() + '/git/blobs', { content: await b64(fresh[i].b.blob), encoding: 'base64' })).sha;
+    }
+    progress(fresh.length / (fresh.length + 1), 'শেষ করা হচ্ছে…');
+    const data = { v: 2, updated: Date.now(), banners: banners.map((b, i) => ({ src: name(b), link: links[i] })), email };
+    const used = new Set(data.banners.map(b => b.src));
+    for (let attempt = 0; ; attempt++) {
+      const head = (await api('GET', rp() + '/git/ref/heads/' + branch)).object.sha;
+      if (((await readConfig(head)).updated || 0) !== loadedStamp) {
+        if (attempt < 2) { await pause(2000); continue; }
+        throw new Error('অন্য জায়গা থেকে অ্যাড বদলানো হয়েছে। পাতা রিলোড করে আবার করুন।');
+      }
+      const base = (await api('GET', rp() + '/git/commits/' + head)).tree.sha;
+      const all = await api('GET', rp() + '/git/trees/' + base + '?recursive=1');
+      const have = new Set(all.tree.filter(x => x.type === 'blob').map(x => x.path));
+      for (const p of used) if (!have.has(p) && !fresh.some(f => f.path === p)) throw new Error('একটা পুরোনো অ্যাডের ছবি রিপোতে আর নেই। পাতাটা রিলোড করুন।');
+      const tree = fresh.map(f => ({ path: f.path, mode: '100644', type: 'blob', sha: f.sha }));
+      tree.push({ path: 'ads.json', mode: '100644', type: 'blob', content: JSON.stringify(data) });
+      have.forEach(p => { if (/^ads\/b-[\w-]+\.(webp|jpg)$/.test(p) && !used.has(p)) tree.push({ path: p, mode: '100644', type: 'blob', sha: null }); });
+      const t = await api('POST', rp() + '/git/trees', { base_tree: base, tree });
+      const commit = await api('POST', rp() + '/git/commits', { message: 'অ্যাড আপডেট', tree: t.sha, parents: [head] });
+      try { await api('PATCH', rp() + '/git/refs/heads/' + branch, { sha: commit.sha, force: false }); break; }
+      catch (e) { if ((e.status !== 422 && e.status !== 409) || attempt >= 3) throw e; }
+    }
+    banners.forEach((b, i) => { b.src = name(b); b.link = links[i]; });
+    loadedStamp = data.updated;
+    $('email').value = email;
+    savedState = snapshot();
+    render(); showStats();
+    progress(1, 'হয়ে গেছে');
+    toast('সেভ হয়েছে। ১–৩ মিনিটের মধ্যে অ্যাপে দেখা যাবে।');
+    watchLive(data.updated);
+  } catch (e) {
+    toast(friendly(e), 9000);
+  }
+  screenLock?.release().catch(() => {});
+  $('busy').hidden = true; $('app').inert = false;
+  saving = false; lastAct = Date.now(); update();
+}
+/* সেভের পর সাইটে পৌঁছাল কি না দেখে জানায় */
+let watching = 0;
+async function watchLive(stamp) {
+  const id = ++watching;
+  liveNote = 'সেভ হয়েছে — অ্যাপে পৌঁছাচ্ছে…'; update();
+  for (let i = 0; i < 30 && id === watching; i++) {
+    await pause(i ? 8000 : 2000);
+    try {
+      const d = await (await fetch('ads.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      if (d.updated === stamp && id === watching) { liveNote = '✓ অ্যাপে লাইভ হয়ে গেছে'; update(); return; }
+    } catch {}
+  }
+  if (id === watching) { liveNote = ''; update(); }
+}
+$('save').addEventListener('click', save);
+
+/* ---------- লগইন ---------- */
+const tok = $('tok');
+const maskable = !!window.CSS?.supports('-webkit-text-security', 'disc');
+/* পাসওয়ার্ড বক্স নয়, তাই ব্রাউজার টোকেন সেভ করতে চায় না */
+function mask(on) {
+  if (maskable) { tok.type = 'text'; tok.style.webkitTextSecurity = on ? 'disc' : 'none'; }
+  else { tok.type = on ? 'password' : 'text'; tok.autocomplete = 'new-password'; }
+  $('eye').setAttribute('aria-pressed', !on);
+}
+mask(true);
+$('eye').append(icon('eye'));
+$('logout').append(icon('logout'));
+$('eye').addEventListener('click', () => mask($('eye').getAttribute('aria-pressed') === 'true'));
+if (found) { $('repoChip').textContent = found.owner + '/' + found.repo; $('repoChip').hidden = false; $('repoName').textContent = found.repo; }
+else $('repoField').hidden = false;
+$('tokenLink').href = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({
+  name: 'study-time-admin', description: 'Study Time ad admin panel', expires_in: '360', contents: 'write',
+  ...(found && { target_name: found.owner })
+});
+
+function fail(message) { $('gateErr').textContent = message; $('gateErr').hidden = false; }
+async function enter() {
+  if ($('enter').disabled) return;
+  let repo = found;
+  if (!repo) {
+    const m = $('repo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '').split('/');
+    if (m.length !== 2 || !m[0] || !m[1]) return fail('রিপো লিখুন এভাবে: username/study-time');
+    repo = { owner: m[0], repo: m[1] };
+  }
+  const value = tok.value.trim();
+  if (!value) return fail('টোকেনটা বসান');
+  if (!/^[A-Za-z0-9_]+$/.test(value)) return fail('টোকেনটা ঠিকভাবে কপি হয়নি। আবার কপি করে বসান।');
+  R = repo; token = value;
+  $('gateErr').hidden = true;
+  $('enter').disabled = true; $('enter').textContent = 'যাচাই হচ্ছে…';
+  try {
+    await connect();
+    tok.value = ''; mask(true);
+    $('gate').hidden = true; $('app').hidden = false;
+    $('where').textContent = R.owner + '/' + R.repo;
+    $('see').href = found ? './' : `https://${R.owner}.github.io/${R.repo}/`;
+    lastAct = Date.now();
+    render(); showStats();
+  } catch (e) {
+    token = '';
+    fail(friendly(e));
+  }
+  $('enter').disabled = false; $('enter').textContent = 'ঢুকুন';
+}
+$('enter').addEventListener('click', enter);
+[tok, $('repo')].forEach(el => el.addEventListener('keydown', ev => { if (ev.key === 'Enter') enter(); }));
+
+/* ---------- বের হওয়া ও নিজে থেকে লক ---------- */
+function lockOut() { token = ''; leaving = true; location.reload(); }
+$('logout').addEventListener('click', async () => {
+  if (dirty() && !await ask('সেভ না করা বদল হারিয়ে যাবে। বের হবেন?')) return;
+  lockOut();
+});
+const idle = () => { if (token && !saving && Date.now() - lastAct > IDLE_MS) lockOut(); };
+['pointerdown', 'keydown', 'input', 'scroll'].forEach(n => addEventListener(n, () => { idle(); lastAct = Date.now(); }, { capture: true, passive: true }));
+setInterval(idle, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) idle(); });
+addEventListener('pageshow', ev => { if (ev.persisted) lockOut(); });
+addEventListener('pagehide', () => { tok.value = ''; });
+addEventListener('beforeunload', ev => { if (!leaving && (saving || dirty())) { ev.preventDefault(); ev.returnValue = ''; } });
+
+/* ---------- জুম ও কনটেক্সট মেনু বন্ধ ---------- */
+const stopEvent = ev => { if (ev.cancelable) ev.preventDefault(); };
+['gesturestart', 'gesturechange', 'gestureend', 'dragstart'].forEach(n => document.addEventListener(n, stopEvent, { passive: false }));
+document.addEventListener('contextmenu', ev => { if (!ev.target.closest('input')) ev.preventDefault(); });
+if (window.GestureEvent) document.addEventListener('touchmove', ev => { if (ev.touches.length > 1) stopEvent(ev); }, { passive: false });
+addEventListener('wheel', ev => { if (ev.ctrlKey || ev.metaKey) stopEvent(ev); }, { passive: false });
+addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ['+', '-', '=', '0'].includes(ev.key)) stopEvent(ev); });
+</script>
+</body>
+</html>
